@@ -13,6 +13,7 @@ tag: [{ type: 'tip', text: 'New' }]
 | :---: | ------------ | ------ | :--------: |
 | 1.0.0 | 新增规范文档 | 赖钻   | 2026-04-28 |
 | 1.0.1 | 新增`shippingOrders`账单关联的进仓单数据字段<br/> 出库账单业务数据新增 `destinationCountry/so`字段 <br/> 新增创建账单返回值说明文档 <br/> 账单明细新增单价和数量字段| 赖钻   | 2026-07-02 |
+| 1.0.2 | 账单费用明细新增`bookingNo`字段 | 赖钻   | 2026-07-10 |
 
 ## 账单推送 {#bill-day-pull}
 
@@ -102,7 +103,7 @@ flowchart LR
 | data     | 业务数据       |   Object   |          不同账单类型内容不同 <br/>     [OUTBD：出库账单](#outbd-data)<br/>[SAT-OUTBD：卫星仓账单](#sat-outbd-data)                                              |    Y      |
 | remark | 账单备注 | String(200) |  | N |
 | items | 账单明细 | [List(1...n)](#fee-item) |  | Y |
-| shippingOrders | 进仓单业务数据 | [List(1...n)](#shippingOrders) | <Badge text="1.0.1" />  | Y |
+| shippingOrders | 进仓单业务数据 | [List(1...n)](#shipping-order) | <Badge text="1.0.1" />  | Y |
 
 #### 出库账单业务数据 {#outbd-data}
 
@@ -124,6 +125,7 @@ flowchart LR
 | **字段名称**     | **字段描述** | **数据类型** | **详细说明**                                     | **必填** |
 | ---------------- | ------------ | ------------ | ------------------------------------------------ | :------: |
 | id | 费用明细ID | String(32)  | 全局唯一ID |    Y     |
+| bookingNo | 进仓单号 | String(32) | 入仓费用会有 <Badge text="1.0.2" /> | O |
 | feeCode | 费用代码 | String(20) |  | Y |
 | feeName | 费用名称 | String(100) |  | Y |
 | quantity | 数量 | Float(10,2) | <Badge text="1.0.1" />  | Y |
@@ -133,7 +135,7 @@ flowchart LR
 | status | 费用明细审核状态 |  <Tip text="Enum">APPROVED：审核通过<Br/>REJECTED：审核拒绝<Br/>PENDING：待审核</Tip> | 创建的时候都是`PENDING`，修改会保留合作伙伴对这条费用的审核状态 | Y |
 
 
-#### 进仓单业务数据 {#shippingOrders} <Badge text="1.0.1" />
+#### 进仓单业务数据 <Badge text="1.0.1" /> {#shipping-order}
 
 | **字段名称** | **字段描述** | **数据类型** | **详细说明**                                     | **必填** |
 | ------------ | ------------ | ------------ | ------------------------------------------------ | :------: |
