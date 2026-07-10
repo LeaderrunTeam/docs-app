@@ -14,6 +14,8 @@ tag: [{ type: 'tip', text: 'New' }]
 | 1.0.0 | 新增规范文档 | 赖钻   | 2026-04-28 |
 | 1.0.1 | 新增`shippingOrders`账单关联的进仓单数据字段<br/> 出库账单业务数据新增 `destinationCountry/so`字段 <br/> 新增创建账单返回值说明文档 <br/> 账单明细新增单价和数量字段| 赖钻   | 2026-07-02 |
 | 1.0.2 | 账单费用明细新增`bookingNo`字段 | 赖钻   | 2026-07-10 |
+| 1.0.3 | 出库账单业务数据`warehouseCode`由String类型改成数组类型 <br />卫星仓账单业务数据`satWhseCode`由String类型改成数组 | 赖钻   | 2026-07-10 |
+
 
 ## 账单推送 {#bill-day-pull}
 
@@ -111,14 +113,14 @@ flowchart LR
 | ------------- | ------------ | ------------ | -------------- | :------: |
 | containerNo   | 柜号         | String(11)   |       非海运柜不一定有值         |    O     |
 | so | 船公司SO   <Badge text="1.0.1" />  | String(32)    | 非海运柜不一定有值 |    O     |
-| warehouseCode | 仓库代码     | String(6)    | [深圳仓仓库代码](./basic-data#warehouseCode) |    Y     |
+| warehouseCode | 仓库代码     | `Set<String>`   <Badge text="1.0.3" />   | [深圳仓仓库代码](./basic-data#warehouseCode) |    Y     |
 | destinationCountry  | 目的国  <Badge text="1.0.1" />   | String(3)    | [国家代码表](./basic-data/country)   |    Y     |
 
 #### 卫星仓账单业务数据 {#sat-outbd-data}
 
 | **字段名称** | **字段描述** | **数据类型** | **详细说明**                                     | **必填** |
 | ------------ | ------------ | ------------ | ------------------------------------------------ | :------: |
-| satWhseCode  | 仓库代码     | String(6)    | [卫星仓仓库代码](./basic-data#sateWarehouseCode) |    Y     |
+| satWhseCode  | 仓库代码     | `Set<String>`   <Badge text="1.0.3" />  | [卫星仓仓库代码](./basic-data#sateWarehouseCode) |    Y     |
 
 #### 账单费用明细 {#fee-item}
 
