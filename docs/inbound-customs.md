@@ -17,6 +17,7 @@ description: 创建、修改、取消入监管仓报关单接口文档，包含�
 | 1.0.4 | 报关单放行新增申报数据以及申报的完整商品明细数据 | 赖钻   | 2025-10-13 |
 | 1.0.5 | 返回值申报数据新增成交币值 | 赖钻   | 2025-10-15 |
 | 1.0.5 | `vehicleList` 仓转成业务非必填 <br/> `outbdWarehouseName/outbdWarehouseCode` 设置非必填  <br/> 报关单回执状态`100`新增回传`invtNo/invtQd/manualNo/manualQd` | 赖钻   | 2026-06-10 |
+| 1.0.6 | 新增商品编码禁限管制录入 | 赖钻   | 2026-07-27 |
 
 ## 创建入仓申报订单
 
@@ -429,6 +430,9 @@ description: 创建、修改、取消入监管仓报关单接口文档，包含�
 | totalPrice         | 总价             | BigDecimal(10,2)                                  |                                   |    Y     |
 | priceToTotal       | 是否单价算总价   | Boolean                                           | true:单价算总价，false 总价算单价 |    Y     |
 | goodsExgNo         | 商品料号         | String(32)                                        | 需全局唯一                        |    Y     |
+| declarationCategory    <Badge text="1.0.6" />     | 禁限管制规范申报类别         | String(4)                 |                         |    N     |
+| controlExplainCode   <Badge text="1.0.6" />      | 禁限管制识别码         | String(19)     |                         |    N     |
+| controlExplainModel    <Badge text="1.0.6" />     | 禁限管制申报要素，格式：| 分隔拼接         | String(512)         |                       |   N    |
 | commodityItemList  | 商品二级明细数据 | [`List<CommodityItem>`](#commodity-second-params) |                                   |    Y     |
 
 ##### 商品资料二级明细参数 {#commodity-second-params}
