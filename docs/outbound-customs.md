@@ -20,6 +20,7 @@ description: 创建、修改、取消监管仓出仓报关单接口文档，包�
 | 1.0.7 | 仓转仓`rltInvtNo/turnPutrecNo`设置为非必填项 <br /> 删除 `vehicleList` 字段，<br /> `plate/vehicleWeight`设置为非必填项 | 赖钻   | 2026-06-10 |
 | 1.0.8 | 新增补充出库报关单车辆信息接口 | 赖钻   | 2026-06-10 |
 | 1.0.9 | 新增`wrapType/otherWrapTypes`字段，非仓转仓业务必填 | 赖钻   | 2026-06-22 |
+| 1.1.0 | 新增`remark`字段，会带到出仓每一份报关单备注栏 | 赖钻   | 2026-07-30 |
 
 ## 创建出仓申报订单
 
@@ -69,7 +70,7 @@ description: 创建、修改、取消监管仓出仓报关单接口文档，包�
 | plate              | 车牌         | String(8)                    |                                                        |    N    |
 | driver             | 司机姓名     | String(6)                    |                                                        |    N     |
 | tel                | 司机联系方式 | String(11)                   |                                                        |    N     |
-| csRemark           | 备注         | String(200)                  |                                                        |    N     |
+| csRemark           | 客服备注         | String(200)              |    仅用于给申报人员看                                                   |    N     |
 | items              | 出库货物明细 | [`List(1...n)`](#items)      | 和报关资料明细二选一，该字段优先级高于报关资料明细字段 |    N     |
 | commodityList      | 报关资料明细 | [`List(1...n)`](#commoditys) | 和出库明细二选一                                       |    N     |
 | ~~vehicleList~~   | ~~车辆信息~~           | ~~`List(1...n)`~~    |     <Badge text="1.0.7" />        |    N     |
@@ -87,6 +88,7 @@ description: 创建、修改、取消监管仓出仓报关单接口文档，包�
 | closingTime  | 截关时间                            | String(20)        | yyyy-MM-dd HH:mm:ss |    N     |
 | cutTime      | 截重时间                            | String(20)        | yyyy-MM-dd HH:mm:ss |    N     |
 | sealNo       | 封条号                              | String(20)        | 海运必填            |    O     |
+| remark       | 报关单备注   <Badge text="1.1.0" />  | String(200)        |   联单情况下每份报关单的备注都是该值        |    N    |
 | consignee    | 收货人提单信息                      | [`Object`](#bill) |                     |    Y     |
 | notify       | 通知人提单信息                      | [`Object`](#bill) |                     |    O     |
 
