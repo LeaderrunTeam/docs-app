@@ -115,6 +115,7 @@ description: 立航系统对接API基础信息合集
 
 | **Code** | **Name**   | **Transport Mode**   |
 | -------- | ---------- | ---- |
+| CNDGG    | 东莞港   | 海运 |
 | CNYTN    | 盐田码头   | 海运 |
 | MCT      | 妈湾码头   |海运 |
 | CCT      | 赤湾码头   |海运 |
