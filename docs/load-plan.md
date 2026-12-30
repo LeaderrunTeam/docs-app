@@ -13,6 +13,7 @@ description: 合作伙伴通过当前文档创建出仓计划，立航系统会�
 | 1.0.0 | 新增规范文档 | 赖钻   | 2025-12-19 |
 | 1.0.2 | 报关回执附件新增`CU000002：通关无纸化出口放行通知书`  | 赖钻   | 2025-12-23 |
 | 1.0.3 | `receiverContactNumber`字符长度放宽到50，`receiverAddress`字符串长度放宽到255  | 赖钻   | 2026-01-13 |
+| 1.0.4 | `receiverName`空运和陆运由非必填改成必填  | 赖钻   | 2026-12-30 |
 
 ## 创建 Loadplan
 
@@ -140,12 +141,11 @@ description: 合作伙伴通过当前文档创建出仓计划，立航系统会�
 | transportCompany         |    运输公司代码     | String(10)                 | 为空表示客户自己派运输车辆。[可选项](./basic-data#transport)    |    N   |
 | transportWeigh         |    运输是否过磅     |        Boolean          |  `true: 需要称重过磅、false: 不需要过磅`    |    Y  |
 | destinationCountry | 目的国        | String(3)         | [国家代码表](./basic-data/country)   |    Y     |
-
+| receiverName | 收货人名称        | String(50)         |   <Badge text="1.0.4" />   |    Y     |
 以下内容[还柜口岸是海运](./basic-data#returnPort)必填。其他不用填写
 
 | **字段名称**       | **字段描述**   | **数据类型**                              | **详细说明**                          | **必填** |
 | ------------------ | -------------- | ---------------------------- | --------------------------------- | :------: |
-| receiverName | 收货人名称        | String(50)         |    |    Y     |
 | receiverContactMode | 收货人联系方法        | String(2)         |  <Tip text="Enum">FX: 传真<Br/>EM：邮件<Br/>TE：电话</Tip> |    Y    |
 | receiverContactNumber | 收货人联系号码        | String(50)         |    |    Y     |
 | receiverAddress | 收货人联系地址       | String(255)         |    |   Y     |
