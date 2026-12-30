@@ -58,21 +58,6 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
     <template #not-found>
       <NotFound />
     </template>
-
-    <template #sidebar-nav-before>
-      <div class="sidebar-brand">
-        <span class="sidebar-brand-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 7.5 12 4l7 3.5v9L12 20l-7-3.5z" />
-            <path d="M5 7.5 12 11l7-3.5M12 11v9" />
-          </svg>
-        </span>
-        <span class="sidebar-brand-text">
-          <strong>接口文档</strong>
-          <small>API Reference</small>
-        </span>
-      </div>
-    </template>
   </Layout>
 </template>
 
