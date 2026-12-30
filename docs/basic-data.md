@@ -4,6 +4,7 @@ date: 2024-09-01
 author: 赖钻
 sequence: 2
 description: 立航系统对接API基础信息合集
+category: 接入准备
 ---
 
 ## 仓库相关

@@ -4,6 +4,7 @@ date: 2025-04-21
 author: 赖钻
 sequence: 100
 description: 创建、修改、取消入监管仓报关单接口文档，包含入仓报关单状态回执文档
+category: 报关接口
 ---
 
 ## 更新日志

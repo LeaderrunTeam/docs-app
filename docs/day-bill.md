@@ -4,6 +4,7 @@ date: 2026-04-28
 author: 赖钻
 sequence: 50
 description: 立航系统将日账单数据推送给合作伙伴指定系统，并接收合作伙伴日账单审批结果
+category: 业务接口
 tag: [{ type: 'tip', text: 'New' }]
 ---
 

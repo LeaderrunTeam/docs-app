@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
-import { useData, } from 'vitepress'
-import Home from './Home.vue'
-import Article from './Article.vue'
 import { nextTick, provide } from 'vue'
+import { useData } from 'vitepress'
+import Home from './Home.vue'
+import DocHeader from './DocHeader.vue'
+import DocFooter from './DocFooter.vue'
 import NotFound from './NotFound.vue'
-const { page, frontmatter } = useData()
+
 const { Layout } = DefaultTheme
-
-
-
-const { isDark } = useData()
+const { page, frontmatter, isDark } = useData()
 
 const enableTransitions = () =>
   'startViewTransition' in document &&
@@ -44,24 +42,39 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
     }
   )
 })
-
-
 </script>
 
 <template>
   <Layout>
     <template #doc-before>
-      <div class="antialiased">
-        <main class="max-w-3xl mx-auto px-4 sm:px-6 xl:max-w-5xl xl:px-0">
-          <Home v-if="frontmatter.index" />
-          <NotFound v-else-if="page.isNotFound" />
-          <Article v-else />
-        </main>
+      <Home v-if="frontmatter.index" />
+      <DocHeader v-else-if="!page.isNotFound" />
+    </template>
+
+    <template #doc-after>
+      <DocFooter v-if="!frontmatter.index && !page.isNotFound" />
+    </template>
+
+    <template #not-found>
+      <NotFound />
+    </template>
+
+    <template #sidebar-nav-before>
+      <div class="sidebar-brand">
+        <span class="sidebar-brand-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 7.5 12 4l7 3.5v9L12 20l-7-3.5z" />
+            <path d="M5 7.5 12 11l7-3.5M12 11v9" />
+          </svg>
+        </span>
+        <span class="sidebar-brand-text">
+          <strong>接口文档</strong>
+          <small>API Reference</small>
+        </span>
       </div>
     </template>
   </Layout>
 </template>
-
 
 <style>
 ::view-transition-old(root),
@@ -86,9 +99,5 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }: MouseEvent) => {
 
 .VPSwitchAppearance .check {
   transform: none !important;
-}
-
-.content-container .main {
-  display: none;
 }
 </style>
