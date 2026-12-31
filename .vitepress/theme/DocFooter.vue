@@ -76,8 +76,8 @@ const next = computed(() =>
 
 .doc-nav-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(124, 58, 237, 0.35);
-  box-shadow: 0 12px 28px rgba(76, 29, 149, 0.09);
+  border-color: var(--vp-c-brand-2);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--vp-c-text-1) 10%, transparent);
 }
 
 .doc-nav-label {

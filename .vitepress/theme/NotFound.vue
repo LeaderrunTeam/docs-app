@@ -42,7 +42,7 @@ const openSearch = () => {
   width: 420px;
   height: 420px;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.16), transparent 65%);
+  background: radial-gradient(circle, var(--vp-c-brand-soft), transparent 65%);
   filter: blur(20px);
   pointer-events: none;
 }
@@ -53,10 +53,7 @@ const openSearch = () => {
   line-height: 1;
   font-weight: 850;
   letter-spacing: -0.06em;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9 45%, #38bdf8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--vp-c-brand-1);
 }
 
 .not-found h1 {
@@ -113,8 +110,8 @@ const openSearch = () => {
 
 .nf-btn.primary {
   border-color: transparent;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  color: #fff;
-  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.28);
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-on-brand);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--vp-c-brand-1) 26%, transparent);
 }
 </style>

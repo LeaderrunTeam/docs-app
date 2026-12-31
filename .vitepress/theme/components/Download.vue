@@ -1,5 +1,5 @@
 <template>
-    <span @click="doDownload" style="color: var(--vp-c-indigo-1); cursor: pointer;">
+    <span @click="doDownload" style="color: var(--vp-c-brand-1); cursor: pointer;">
         <slot />
     </span>
 </template>

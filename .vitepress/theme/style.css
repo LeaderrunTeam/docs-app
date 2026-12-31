@@ -2,72 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   设计变量
-   ============================================================ */
-:root {
-  --c-brand: #6d28d9;
-  --c-brand-light: #7c3aed;
-
-  --vp-c-brand-1: #6d28d9;
-  --vp-c-brand-2: #7c3aed;
-  --vp-c-brand-3: #8b5cf6;
-  --vp-c-brand-soft: rgba(124, 58, 237, 0.1);
-
-  --vp-c-bg: #ffffff;
-  --vp-c-bg-alt: #f8f7fc;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: #f6f4fb;
-  --vp-c-divider: #e8e4f1;
-  --vp-c-border: #dcd5e9;
-  --vp-c-gutter: #e8e4f1;
-  --vp-c-text-1: #1c1929;
-  --vp-c-text-2: #55506b;
-  --vp-c-text-3: #8a849e;
-
-  --vp-nav-bg-color: rgba(255, 255, 255, 0.86);
-  --vp-sidebar-bg-color: #ffffff;
-
-  --vp-nav-height: 68px;
-  --vp-nav-logo-height: 34px;
-  --vp-sidebar-width: 276px;
-  --vp-layout-max-width: 1440px;
-
-  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
-    Monaco, Consolas, 'Liberation Mono', monospace;
-
-  --vp-code-block-bg: #16141f;
-  --vp-code-copy-code-bg: rgba(255, 255, 255, 0.08);
-  --vp-code-copy-code-hover-bg: rgba(255, 255, 255, 0.14);
-  --vp-code-copy-code-border-color: rgba(255, 255, 255, 0.12);
-  --vp-code-copy-code-hover-border-color: rgba(255, 255, 255, 0.24);
-  --vp-code-copy-code-active-text: rgba(255, 255, 255, 0.82);
-  --vp-code-copy-copied-text-content: '已复制';
-}
-
-.dark {
-  --vp-c-brand-1: #b79cff;
-  --vp-c-brand-2: #a78bfa;
-  --vp-c-brand-3: #8b5cf6;
-  --vp-c-brand-soft: rgba(139, 92, 246, 0.16);
-
-  --vp-c-bg: #0b0a12;
-  --vp-c-bg-alt: #100e19;
-  --vp-c-bg-elv: #14111f;
-  --vp-c-bg-soft: #15121f;
-  --vp-c-divider: rgba(255, 255, 255, 0.08);
-  --vp-c-border: rgba(255, 255, 255, 0.13);
-  --vp-c-gutter: #0b0a12;
-  --vp-c-text-1: #f2effa;
-  --vp-c-text-2: #b3adc7;
-  --vp-c-text-3: #7c7692;
-
-  --vp-nav-bg-color: rgba(11, 10, 18, 0.86);
-  --vp-sidebar-bg-color: #0b0a12;
-  --vp-code-block-bg: #12101b;
-}
+/* 设计变量统一在 custom.css 中声明 */
 
 html {
   scroll-behavior: smooth;
@@ -80,7 +15,7 @@ body {
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.22);
+  background: color-mix(in srgb, var(--vp-c-brand-1) 22%, transparent);
 }
 
 /* ============================================================
@@ -137,6 +72,11 @@ body {
   padding-left: 24px;
 }
 
+/* 搜索框与外观切换按钮之间保留间距，避免无侧边栏时贴在一起 */
+.VPNavBarAppearance {
+  margin-left: 12px;
+}
+
 @media (min-width: 768px) {
   .VPNavBarSearch .DocSearch-Button {
     justify-content: flex-start;
@@ -152,7 +92,7 @@ body {
 
   .VPNavBarSearch .DocSearch-Button:hover {
     border-color: var(--vp-c-brand-2);
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.1);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--vp-c-brand-1) 12%, transparent);
   }
 
   .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Keys {
@@ -423,7 +363,7 @@ body {
 
 .vp-doc :not(pre) > code {
   padding: 2px 6px;
-  border: 1px solid rgba(124, 58, 237, 0.12);
+  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 18%, transparent);
   border-radius: 6px;
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
@@ -434,7 +374,7 @@ body {
 }
 
 .dark .vp-doc :not(pre) > code {
-  border-color: rgba(167, 139, 250, 0.16);
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 20%, transparent);
 }
 
 /* 表格 */
@@ -444,7 +384,7 @@ body {
   border-radius: 14px;
   overflow-x: auto;
   background: var(--vp-c-bg);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--vp-c-text-1) 4%, transparent);
 }
 
 .vp-doc .table-wrap table {
@@ -502,11 +442,11 @@ body {
 }
 
 .vp-doc .table-wrap tbody tr:hover {
-  background: rgba(124, 58, 237, 0.035) !important;
+  background: color-mix(in srgb, var(--vp-c-brand-1) 4%, transparent) !important;
 }
 
 .dark .vp-doc .table-wrap tbody tr:hover {
-  background: rgba(139, 92, 246, 0.06) !important;
+  background: color-mix(in srgb, var(--vp-c-brand-1) 6%, transparent) !important;
 }
 
 .vp-doc .table-wrap code {
@@ -517,11 +457,11 @@ body {
 .vp-doc div[class*='language-'] {
   position: relative;
   margin: 20px 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--vp-code-block-border);
   border-radius: 14px;
   background: var(--vp-code-block-bg);
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(13, 9, 32, 0.14);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--vp-c-text-1) 14%, transparent);
 }
 
 .vp-code span {
@@ -549,7 +489,7 @@ span.lang {
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--vp-code-block-muted);
 }
 
 [class*='language-'] > button.copy {
@@ -634,8 +574,8 @@ span.lang {
 }
 
 .vp-doc .custom-block.tip {
-  border-color: rgba(124, 58, 237, 0.2);
-  background: rgba(124, 58, 237, 0.06);
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 22%, transparent);
+  background: color-mix(in srgb, var(--vp-c-brand-1) 8%, transparent);
 }
 
 .vp-doc .custom-block.tip .custom-block-title {
@@ -643,29 +583,21 @@ span.lang {
 }
 
 .vp-doc .custom-block.warning {
-  border-color: rgba(217, 119, 6, 0.22);
-  background: rgba(245, 158, 11, 0.08);
+  border-color: color-mix(in srgb, var(--vp-c-warning-1) 28%, transparent);
+  background: var(--vp-c-warning-soft);
 }
 
 .vp-doc .custom-block.warning .custom-block-title {
-  color: #b45309;
-}
-
-.dark .vp-doc .custom-block.warning .custom-block-title {
-  color: #fbbf24;
+  color: var(--vp-c-warning-1);
 }
 
 .vp-doc .custom-block.danger {
-  border-color: rgba(220, 38, 38, 0.22);
-  background: rgba(239, 68, 68, 0.07);
+  border-color: color-mix(in srgb, var(--vp-c-danger-1) 28%, transparent);
+  background: var(--vp-c-danger-soft);
 }
 
 .vp-doc .custom-block.danger .custom-block-title {
-  color: #b91c1c;
-}
-
-.dark .vp-doc .custom-block.danger .custom-block-title {
-  color: #f87171;
+  color: var(--vp-c-danger-1);
 }
 
 .vp-doc details.custom-block {
@@ -761,11 +693,11 @@ span.lang {
   background: transparent;
   font: inherit;
   cursor: help;
-  color: #2563eb;
+  color: var(--vp-c-brand-2);
 }
 
 .dark .vp-doc button.text-blue-600 {
-  color: #bfdbfe;
+  color: var(--vp-c-brand-1);
 }
 
 /* ============================================================
@@ -774,7 +706,7 @@ span.lang {
 .VPLocalSearchBox .shell {
   border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
-  box-shadow: 0 24px 70px rgba(20, 12, 48, 0.28);
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--vp-c-text-1) 24%, transparent);
 }
 
 /* ============================================================

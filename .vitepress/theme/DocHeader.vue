@@ -71,7 +71,7 @@ const updatedAt = computed(() => {
   width: 120px;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #8b5cf6, rgba(139, 92, 246, 0));
+  background: var(--vp-c-brand-3);
 }
 
 .doc-crumbs {

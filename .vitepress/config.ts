@@ -2,31 +2,6 @@ import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import MarkdownItPlantuml from 'markdown-it-plantuml'
 
-const sidebar = [
-  {
-    text: '接入准备',
-    items: [
-      { text: '对接指南', link: '/docs/guide' },
-      { text: '基础信息', link: '/docs/basic-data' }
-    ]
-  },
-  {
-    text: '业务接口',
-    items: [
-      { text: '进仓单对接文档 V2', link: '/docs/inbound-booking-v2' },
-      { text: '出库 Loadplan', link: '/docs/load-plan' },
-      { text: '日账单对接文档', link: '/docs/day-bill' }
-    ]
-  },
-  {
-    text: '报关接口',
-    items: [
-      { text: '入仓报关单接口文档', link: '/docs/inbound-customs' },
-      { text: '出仓报关单接口文档', link: '/docs/outbound-customs' }
-    ]
-  }
-]
-
 const config = defineConfig({
   lang: 'zh-CN',
   base: '/openapi/',
@@ -50,14 +25,7 @@ const config = defineConfig({
   themeConfig: {
     logo: '/logo.png',
     siteTitle:
-      "<span class='site-title-main'>Leaderrun OpenAPI</span><span class='site-title-sub'>开放平台接口文档</span>",
-    nav: [
-      { text: '首页', link: '/' },
-      { text: '对接指南', link: '/docs/guide' },
-      { text: '接口目录', link: '/#api-catalog' },
-      { text: '基础信息', link: '/docs/basic-data' }
-    ],
-    sidebar,
+      "<span class='site-title-main'>Leaderrun Open API</span><span class='site-title-sub'>立航开放平台接口文档</span>",
     outline: {
       level: [2, 3],
       label: '本页目录'

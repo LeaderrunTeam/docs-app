@@ -276,8 +276,8 @@ const openSearch = () => {
 .hero {
   position: relative;
   overflow: hidden;
-  background: #0b0a14;
-  color: #f5f3ff;
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-1);
   padding: 88px 0 96px;
 }
 
@@ -291,23 +291,23 @@ const openSearch = () => {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--vp-c-text-1) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--vp-c-text-1) 4%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, var(--vp-c-text-1) 35%, transparent 78%);
 }
 
 .hero-orb {
   position: absolute;
   border-radius: 999px;
   filter: blur(90px);
-  opacity: 0.55;
+  opacity: 0.16;
 }
 
 .hero-orb-a {
   width: 520px;
   height: 520px;
-  background: #7c3aed;
+  background: var(--vp-c-brand-3);
   top: -220px;
   left: -140px;
 }
@@ -315,19 +315,19 @@ const openSearch = () => {
 .hero-orb-b {
   width: 440px;
   height: 440px;
-  background: #2563eb;
+  background: var(--vp-c-brand-2);
   top: -60px;
   right: -120px;
-  opacity: 0.4;
+  opacity: 0.12;
 }
 
 .hero-orb-c {
   width: 360px;
   height: 360px;
-  background: #c026d3;
+  background: var(--vp-c-brand-1);
   bottom: -240px;
   left: 38%;
-  opacity: 0.28;
+  opacity: 0.1;
 }
 
 .hero-inner {
@@ -347,22 +347,22 @@ const openSearch = () => {
   align-items: center;
   gap: 10px;
   padding: 7px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--vp-c-divider);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--vp-c-bg);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #d8d0f8;
+  color: var(--vp-c-text-2);
 }
 
 .eyebrow-dot {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #a78bfa;
-  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.18);
+  background: var(--vp-c-brand-1);
+  box-shadow: 0 0 0 4px var(--vp-c-brand-soft);
 }
 
 .hero h1 {
@@ -371,15 +371,12 @@ const openSearch = () => {
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.035em;
-  color: #ffffff;
+  color: var(--vp-c-text-1);
 }
 
 .hero-gradient {
   display: block;
-  background: linear-gradient(100deg, #c4b5fd 0%, #a78bfa 38%, #7dd3fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--vp-c-brand-1);
 }
 
 .hero-lead {
@@ -387,7 +384,7 @@ const openSearch = () => {
   max-width: 540px;
   font-size: 17px;
   line-height: 1.8;
-  color: rgba(235, 232, 255, 0.72);
+  color: var(--vp-c-text-2);
 }
 
 .hero-search {
@@ -398,12 +395,11 @@ const openSearch = () => {
   max-width: 560px;
   margin-top: 34px;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--vp-c-border);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ede9fe;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
   cursor: pointer;
-  backdrop-filter: blur(12px);
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
@@ -412,9 +408,9 @@ const openSearch = () => {
 }
 
 .hero-search:hover {
-  border-color: rgba(196, 181, 253, 0.55);
-  background: rgba(255, 255, 255, 0.11);
-  box-shadow: 0 12px 36px rgba(124, 58, 237, 0.22);
+  border-color: var(--vp-c-brand-2);
+  background: var(--vp-c-bg-elv);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--vp-c-brand-1) 18%, transparent);
   transform: translateY(-1px);
 }
 
@@ -426,14 +422,14 @@ const openSearch = () => {
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
-  color: #c4b5fd;
+  color: var(--vp-c-brand-1);
 }
 
 .hero-search-placeholder {
   flex: 1;
   text-align: left;
   font-size: 15px;
-  color: rgba(237, 233, 254, 0.7);
+  color: var(--vp-c-text-2);
 }
 
 .hero-search-keys {
@@ -449,18 +445,18 @@ const openSearch = () => {
   min-width: 24px;
   height: 24px;
   padding: 0 7px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--vp-c-border);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--vp-c-bg-soft);
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
-  color: #e9e4ff;
+  color: var(--vp-c-text-1);
 }
 
 .hero-search-hint {
   margin: 10px 0 0;
   font-size: 12px;
-  color: rgba(235, 232, 255, 0.48);
+  color: var(--vp-c-text-3);
 }
 
 .hero-search-hint kbd {
@@ -500,25 +496,26 @@ const openSearch = () => {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  color: #fff;
-  box-shadow: 0 12px 28px rgba(109, 40, 217, 0.35);
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-on-brand);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--vp-c-brand-1) 26%, transparent);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px rgba(109, 40, 217, 0.45);
+  background: var(--vp-c-brand-2);
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--vp-c-brand-1) 32%, transparent);
 }
 
 .btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
-  color: #ede9fe;
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
 }
 
 .btn-ghost:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--vp-c-brand-2);
+  background: var(--vp-c-bg-soft);
   transform: translateY(-2px);
 }
 
@@ -528,7 +525,7 @@ const openSearch = () => {
   gap: 32px;
   margin-top: 42px;
   padding-top: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .stat-item {
@@ -542,23 +539,22 @@ const openSearch = () => {
   line-height: 1;
   font-weight: 750;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--vp-c-text-1);
 }
 
 .stat-item span {
   font-size: 13px;
-  color: rgba(235, 232, 255, 0.55);
+  color: var(--vp-c-text-2);
 }
 
 /* 首屏右侧接口面板 */
 .hero-panel {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--vp-c-divider);
   border-radius: 20px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  background: var(--vp-c-bg);
   box-shadow:
-    0 30px 80px rgba(4, 2, 16, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
+    0 30px 80px color-mix(in srgb, var(--vp-c-text-1) 12%, transparent),
+    inset 0 1px 0 var(--vp-c-bg-elv);
   overflow: hidden;
 }
 
@@ -567,10 +563,10 @@ const openSearch = () => {
   align-items: center;
   gap: 12px;
   padding: 15px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--vp-c-divider);
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
-  color: rgba(235, 232, 255, 0.55);
+  color: var(--vp-c-text-2);
 }
 
 .panel-dots {
@@ -582,19 +578,19 @@ const openSearch = () => {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--vp-c-border);
 }
 
 .panel-dots i:first-child {
-  background: #f472b6;
+  background: var(--vp-c-danger-1);
 }
 
 .panel-dots i:nth-child(2) {
-  background: #fbbf24;
+  background: var(--vp-c-warning-1);
 }
 
 .panel-dots i:nth-child(3) {
-  background: #34d399;
+  background: var(--vp-c-brand-1);
 }
 
 .panel-title {
@@ -605,7 +601,7 @@ const openSearch = () => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #6ee7b7;
+  color: var(--vp-c-brand-1);
   letter-spacing: 0.08em;
 }
 
@@ -613,8 +609,8 @@ const openSearch = () => {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #34d399;
-  box-shadow: 0 0 10px #34d399;
+  background: var(--vp-c-brand-1);
+  box-shadow: 0 0 10px var(--vp-c-brand-3);
 }
 
 .panel-list {
@@ -632,7 +628,7 @@ const openSearch = () => {
 }
 
 .endpoint-row:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--vp-c-bg-soft);
 }
 
 .endpoint-row + .endpoint-row {
@@ -642,7 +638,7 @@ const openSearch = () => {
 .endpoint-index {
   font-family: var(--vp-font-family-mono);
   font-size: 10px;
-  color: rgba(235, 232, 255, 0.34);
+  color: var(--vp-c-text-3);
 }
 
 .method-badge {
@@ -660,27 +656,27 @@ const openSearch = () => {
 }
 
 .method-post {
-  background: rgba(52, 211, 153, 0.14);
-  color: #6ee7b7;
-  border: 1px solid rgba(52, 211, 153, 0.24);
+  background: var(--api-post-bg);
+  color: var(--api-post-fg);
+  border: 1px solid var(--api-post-border);
 }
 
 .method-get {
-  background: rgba(96, 165, 250, 0.14);
-  color: #93c5fd;
-  border: 1px solid rgba(96, 165, 250, 0.24);
+  background: var(--api-get-bg);
+  color: var(--api-get-fg);
+  border: 1px solid var(--api-get-border);
 }
 
 .method-put {
-  background: rgba(251, 191, 36, 0.14);
-  color: #fcd34d;
-  border: 1px solid rgba(251, 191, 36, 0.24);
+  background: var(--api-put-bg);
+  color: var(--api-put-fg);
+  border: 1px solid var(--api-put-border);
 }
 
 .method-delete {
-  background: rgba(248, 113, 113, 0.14);
-  color: #fca5a5;
-  border: 1px solid rgba(248, 113, 113, 0.24);
+  background: var(--api-delete-bg);
+  color: var(--api-delete-fg);
+  border: 1px solid var(--api-delete-border);
 }
 
 .endpoint-main {
@@ -694,7 +690,7 @@ const openSearch = () => {
 .endpoint-main code {
   font-family: var(--vp-font-family-mono);
   font-size: 12.5px;
-  color: #ede9fe;
+  color: var(--vp-c-text-1);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -702,20 +698,20 @@ const openSearch = () => {
 
 .endpoint-main small {
   font-size: 11px;
-  color: rgba(235, 232, 255, 0.42);
+  color: var(--vp-c-text-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .endpoint-arrow {
-  color: rgba(235, 232, 255, 0.35);
+  color: var(--vp-c-text-3);
   font-size: 14px;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .endpoint-row:hover .endpoint-arrow {
-  color: #c4b5fd;
+  color: var(--vp-c-brand-1);
   transform: translate(2px, -2px);
 }
 
@@ -724,10 +720,10 @@ const openSearch = () => {
   justify-content: space-between;
   gap: 12px;
   padding: 13px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--vp-c-divider);
   font-family: var(--vp-font-family-mono);
   font-size: 10px;
-  color: rgba(235, 232, 255, 0.36);
+  color: var(--vp-c-text-3);
 }
 
 /* 通用区块 */
@@ -792,14 +788,14 @@ const openSearch = () => {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.09), transparent 55%);
+  background: radial-gradient(circle at 100% 0%, var(--vp-c-brand-soft), transparent 55%);
   pointer-events: none;
 }
 
 .flow-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(124, 58, 237, 0.32);
-  box-shadow: 0 18px 40px rgba(76, 29, 149, 0.1);
+  border-color: var(--vp-c-brand-2);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--vp-c-text-1) 10%, transparent);
 }
 
 .flow-num {
@@ -852,9 +848,7 @@ const openSearch = () => {
 
 /* 接口目录 */
 .catalog-section {
-  background:
-    radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.055), transparent 34%),
-    var(--vp-c-bg-alt);
+  background: var(--vp-c-bg-alt);
   border-top: 1px solid var(--vp-c-divider);
   border-bottom: 1px solid var(--vp-c-divider);
 }
@@ -880,7 +874,7 @@ const openSearch = () => {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--vp-c-text-1) 5%, transparent);
   transition:
     border-color 0.2s ease,
     color 0.2s ease,
@@ -890,7 +884,7 @@ const openSearch = () => {
 .catalog-search:hover {
   border-color: var(--vp-c-brand-2);
   color: var(--vp-c-brand-1);
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.12);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--vp-c-brand-1) 14%, transparent);
 }
 
 .catalog-search svg {
@@ -941,7 +935,7 @@ const openSearch = () => {
   width: 4px;
   height: 16px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #8b5cf6, #6d28d9);
+  background: var(--vp-c-brand-1);
 }
 
 .group-count {
@@ -983,15 +977,15 @@ const openSearch = () => {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #8b5cf6, #6d28d9 55%, #38bdf8);
+  background: var(--vp-c-brand-1);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
 .api-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(124, 58, 237, 0.35);
-  box-shadow: 0 20px 44px rgba(76, 29, 149, 0.12);
+  border-color: var(--vp-c-brand-2);
+  box-shadow: 0 20px 44px color-mix(in srgb, var(--vp-c-text-1) 12%, transparent);
 }
 
 .api-card:hover::before {
@@ -1069,27 +1063,27 @@ const openSearch = () => {
 }
 
 .endpoint-chip .method-post {
-  background: rgba(16, 185, 129, 0.12);
-  color: #059669;
-  border-color: rgba(16, 185, 129, 0.22);
+  background: var(--api-post-bg);
+  color: var(--api-post-fg);
+  border-color: var(--api-post-border);
 }
 
 .endpoint-chip .method-get {
-  background: rgba(59, 130, 246, 0.12);
-  color: #2563eb;
-  border-color: rgba(59, 130, 246, 0.22);
+  background: var(--api-get-bg);
+  color: var(--api-get-fg);
+  border-color: var(--api-get-border);
 }
 
 .endpoint-chip .method-put {
-  background: rgba(245, 158, 11, 0.12);
-  color: #d97706;
-  border-color: rgba(245, 158, 11, 0.22);
+  background: var(--api-put-bg);
+  color: var(--api-put-fg);
+  border-color: var(--api-put-border);
 }
 
 .endpoint-chip .method-delete {
-  background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
-  border-color: rgba(239, 68, 68, 0.22);
+  background: var(--api-delete-bg);
+  color: var(--api-delete-fg);
+  border-color: var(--api-delete-border);
 }
 
 .endpoint-chip code {
@@ -1161,12 +1155,10 @@ const openSearch = () => {
   gap: 32px;
   padding: 44px 48px;
   border-radius: 22px;
-  background:
-    radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.35), transparent 34%),
-    linear-gradient(135deg, #191329, #241744 55%, #1a1d46);
-  color: #fff;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-on-brand);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(30, 20, 70, 0.22);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--vp-c-text-1) 18%, transparent);
 }
 
 .cta-banner h2 {
@@ -1174,50 +1166,34 @@ const openSearch = () => {
   font-size: 28px;
   font-weight: 750;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--vp-c-on-brand);
 }
 
 .cta-banner p {
   margin: 0;
   font-size: 14px;
-  color: rgba(237, 233, 254, 0.72);
+  color: color-mix(in srgb, var(--vp-c-on-brand) 78%, transparent);
 }
 
 .section-eyebrow.light {
-  color: #c4b5fd;
+  color: var(--vp-c-on-brand);
 }
 
 .btn-light {
   flex: none;
-  background: #fff;
-  color: #221642;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--vp-c-text-1) 18%, transparent);
 }
 
 .btn-light:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--vp-c-text-1) 24%, transparent);
 }
 
 .dark .flow-card,
 .dark .api-card {
   background: var(--vp-c-bg-elv);
-}
-
-.dark .endpoint-chip .method-post {
-  color: #6ee7b7;
-}
-
-.dark .endpoint-chip .method-get {
-  color: #93c5fd;
-}
-
-.dark .endpoint-chip .method-put {
-  color: #fcd34d;
-}
-
-.dark .endpoint-chip .method-delete {
-  color: #fca5a5;
 }
 
 @media (max-width: 1024px) {
