@@ -3,7 +3,7 @@ title: 基础信息
 date: 2024-09-01
 author: 赖钻
 sequence: 2
-description: 立航系统对接API基础信息合集
+description: 立航系统对接 API 的基础信息与代码表
 category: 接入准备
 ---
 
@@ -70,7 +70,7 @@ category: 接入准备
 
 ### 车辆尺寸 {#vehSize}
 
-海运、陆运可以选值
+海运、陆运可选值
 
 | **Code** | **Name**   |
 | ------ | ------ |
@@ -88,7 +88,7 @@ category: 接入准备
 | 58HQ   | 58HQ   |
 
 
-只有陆运可选
+仅陆运可选
 # 车辆规格编码表
 
 | **Code** | **Name**   |
@@ -112,7 +112,7 @@ category: 接入准备
 ### 还柜口岸 {#returnPort}
 
 > [!tip] 提示
-> MCT/CCT 可以合并成 SCT
+> MCT、CCT 可合并为 SCT
 
 | **Code** | **Name**   | **Transport Mode**   |
 | -------- | ---------- | ---- |

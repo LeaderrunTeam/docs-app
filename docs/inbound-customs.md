@@ -306,9 +306,9 @@ category: 报关接口
 
 ::: tip 订单类型(orderType)
 
-分报：表示一个 SO 多个份报关资料。并且每份报关资料只能有一条[进仓单号参数](#booking-params)数据
+分报：表示一个 SO 对应多份报关资料，且每份报关资料只能包含一条[进仓单号参数](#booking-params)数据
 
-合报：表示一个 SO 或者多个 SO 一份报关资料。[进仓单号参数](#booking-params)允许有一条及以上的数据
+合报：表示一个 SO 或多个 SO 共用一份报关资料，[进仓单号参数](#booking-params)可包含一条及以上数据
 
 :::
 
@@ -334,14 +334,14 @@ category: 报关接口
 | **字段名称**    | **字段描述**                   | **数据类型**                         | **详细说明**                                                                                                                              | **必填** |
 | --------------- | ------------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | :------: |
 | tradeMode       | 监管方式代码                   | String(4)                            |                                                                                                                                           |    Y     |
-| cutMode         | 征免性质代码                   | String(3)                            | <Tip text="条件必填">监管方式为 0110/0214/0300/0615/0664/0700/4400/4600/0715/1300/3010/0265/3339 的时候必填，其他监管方方式必须为空</Tip> |    O     |
-| manualNo        | 手账册备案号                   | String(12)                           | 加工贸易手账册时候必填                                                                                                                    |    O     |
+| cutMode         | 征免性质代码                   | String(3)                            | <Tip text="条件必填">监管方式为 0110/0214/0300/0615/0664/0700/4400/4600/0715/1300/3010/0265/3339 时必填，其他监管方式必须为空</Tip> |    O     |
+| manualNo        | 手账册备案号                   | String(12)                           | 加工贸易手账册时必填                                                                                                                      |    O     |
 | consignorName   | 境内发货人企业中文名称         | String(100)                          |                                                                                                                                           |    Y     |
 | consignorCode   | 境内发货人 10 位海关编码       | String(10)                           |                                                                                                                                           |    Y     |
 | consignorScc    | 境内发货人 18 位社会信用代码   | String(18)                           |                                                                                                                                           |    Y     |
 | consignorCiq    | 境内发货人 10 位检验检疫编码   | String(10)                           |                                                                                                                                           |    N     |
 | ownerName       | 生产销售单位企业中文名称       | String(100)                          |                                                                                                                                           |    Y     |
-| ownerCode       | 生产销售单位 10 位海关编码吗   | String(10)                           | 没有 10 位海关编码填写 NO                                                                                                                 |    Y     |
+| ownerCode       | 生产销售单位 10 位海关编码     | String(10)                           | 没有 10 位海关编码填写 NO                                                                                                                 |    Y     |
 | ownerScc        | 生产销售单位 18 位社会信用代码 | String(18)                           |                                                                                                                                           |    Y     |
 | ownerCiq        | 生产销售单位 10 位检验检疫编码 | String(10)                           |                                                                                                                                           |    N     |
 | consigneeName   | 境外收货人名称                 | String(100)                          |                                                                                                                                           |    Y     |
@@ -350,7 +350,7 @@ category: 报关接口
 | markNo          | 标记唛码                       | String(200)                          |                                                                                                                                           |    Y     |
 | remark          | 备注                           | String(200)                          |                                                                                                                                           |    N     |
 | wrapType        | 包装种类代码                   | String(2)                            |                                                                                                                                           |    Y     |
-| otherWrapTypes  | 其他包装单位代码               | `Set<String>`                        |          有多个包装单位在这里补充，需要排除`wrapType`                                                                                                                                 |    N     |
+| otherWrapTypes  | 其他包装单位代码               | `Set<String>`                        |          有多个包装单位时在此补充，需排除`wrapType`                                                                                  |    N     |
 | mode            | 业务模式                       | Byte                                 | 固定填写：0                                                                                                                               |    Y     |
 | businessType    | 业务类型                       | Byte                                 | 取值：4:监管货、2:仓转仓                                                                                                                  |    Y     |
 | tradeCountry    | 贸易国代码                     | String(3)                            |                                                                                                                                           |    Y     |
@@ -364,9 +364,9 @@ category: 报关接口
 | insurCurr       | 保险费币制代码                 | String(3)                            |                                                                                                                                           |    O     |
 | insurMark       | 保险费标记                     | String(1)                            |                                                                                                                                           |    O     |
 | insurRate       | 保险费                         | BigDecimal(10,4)                     |                                                                                                                                           |    O     |
-| specialRelation | 特殊关系确认                   | Byte                                 | 1 是、0 否。注意可以为空，空也是一个选项                                                                                                  |    N     |
-| priceImpact     | 价格影响确认                   | Byte                                 | 1 是、0 否。注意可以为空，空也是一个选项                                                                                                  |    N     |
-| royalty         | 特许权使用费                   | Byte                                 | 1 是、0 否。注意可以为空，空也是一个选项                                                                                                  |    N     |
+| specialRelation | 特殊关系确认                   | Byte                                 | 1：是；0：否；可为空（空值也是一个选项）                                                                                                 |    N     |
+| priceImpact     | 价格影响确认                   | Byte                                 | 1：是；0：否；可为空（空值也是一个选项）                                                                                                 |    N     |
+| royalty         | 特许权使用费                   | Byte                                 | 1：是；0：否；可为空（空值也是一个选项）                                                                                                 |    N     |
 | entrustNo       | 代理报关委托协议号             | String(17)                           | 逐单委托必填                                                                                                                              |    N     |
 | ecNo            | 电商编号                       | String(32)                           | 监管方式`9710/9810`的时候必填                                                                                                             |    N     |
 | documentList    | 随附单证                       | [`List`](#cert-params)               |                                                                                                                                           |    N     |
@@ -384,7 +384,7 @@ category: 报关接口
 | consignorCode   | 经营单位 10 位海关编码   <Badge text="1.0.3" />    | String(10)                           |                                                                                                                                           |    Y     |
 | consignorScc    | 经营单位 18 位社会信用代码 <Badge text="1.0.3" />  | String(18)                           |                                                                                                                                           |    Y     |
 | ownerName       | 加工单位企业中文名称   <Badge text="1.0.3" />    | String(100)                          |                                                                                                                                           |    Y     |
-| ownerCode       | 加工单位 10 位海关编码吗 <Badge text="1.0.3" />  | String(10)                           | 没有 10 位海关编码填写 NO                                                                                                                 |    Y     |
+| ownerCode       | 加工单位 10 位海关编码 <Badge text="1.0.3" />  | String(10)                           | 没有 10 位海关编码填写 NO                                                                                                                 |    Y     |
 | ownerScc        | 加工单位 18 位社会信用代码 <Badge text="1.0.3" /> | String(18)                           |                                                                                                                                           |    N     |
 
 
@@ -393,11 +393,11 @@ category: 报关接口
 
 ::: tip 仓库收货数量
 
-只有仓库收货数量（warehouseQuantity）等于实际工厂入仓数量（actualQuantity）的时候立航才会将报关资料进入预申报状态
+仓库收货数量（warehouseQuantity）等于实际工厂入仓数量（actualQuantity）时，立航才会将报关资料进入预申报状态。
 
-如果订单类型是**分报**，那么相同 SO 所有的实际工厂入仓数量（actualQuantity）相加等于仓库收货数量（warehouseQuantity）的时候立航才会将报关资料进入预申报状态
+订单类型为**分报**时，同一 SO 下所有实际工厂入仓数量（actualQuantity）之和等于仓库收货数量（warehouseQuantity），立航才会将报关资料进入预申报状态。
 
-**不管任何时候这两个数量不相等，报关资料都不会进入预申报，也就不会进入申报环节**
+**两个数量不相等时，报关资料不会进入预申报，也不会进入申报环节**
 
 :::
 
@@ -429,7 +429,7 @@ category: 报关接口
 | originCountry      | 原产国代码       | String(3)                                         |                                   |    Y     |
 | price              | 单价             | BigDecimal(10,4)                                  |                                   |    Y     |
 | totalPrice         | 总价             | BigDecimal(10,2)                                  |                                   |    Y     |
-| priceToTotal       | 是否单价算总价   | Boolean                                           | true:单价算总价，false 总价算单价 |    Y     |
+| priceToTotal       | 是否单价算总价   | Boolean                                           | `true`：单价算总价；`false`：总价算单价 |    Y     |
 | goodsExgNo         | 商品料号         | String(32)                                        | 需全局唯一                        |    Y     |
 | declarationCategory    <Badge text="1.0.6" />     | 禁限管制规范申报类别         | String(4)                 |                         |    N     |
 | controlExplainCode   <Badge text="1.0.6" />      | 禁限管制识别码         | String(19)     |                         |    N     |
@@ -454,9 +454,9 @@ category: 报关接口
 
 ::: tip 进仓单号(bookingNo)
 
-**分报**：可以在其中一份报关资料中填写核放单数据即可。立航会通过进仓单号关联所有报关资料共用一份车辆数据
+**分报**：在其中一份报关资料中填写核放单数据即可。立航通过进仓单号关联所有报关资料，共用一份车辆数据。
 
-**合报**：两个及以上 SO 合报一份报关资料，填其中一个 SO 即可
+**合报**：两个及以上 SO 合报一份报关资料时，填写其中一个 SO 即可。
 
 :::
 
@@ -516,7 +516,7 @@ category: 报关接口
 ## 状态回执 {#status-receipt}
 
 ::: tip
-立航会调用客户服务，实时将申报状态回传
+立航调用客户服务，实时回传申报状态
 
 ::: details 响应示例
 
@@ -664,7 +664,7 @@ category: 报关接口
 ### 状态码 {#status}
 
 ::: warning 提示
-仓转仓状态值到 55，大于 55 的状态和-80 的状态没有
+仓转仓状态止于 55；大于 55 的状态及 -80 状态不返回
 :::
 
 | **状态代码** | **状态描述**                                           |

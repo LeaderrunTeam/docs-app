@@ -18,7 +18,7 @@ category: 业务接口
 
 ## 创建 Loadplan
 
-通过EDI的方式创建loadplan。
+通过 EDI 创建 Loadplan。
 
 ### 请求参数
 
@@ -119,15 +119,15 @@ category: 业务接口
 
 | **字段名称**       | **字段描述**   | **数据类型**                              | **详细说明**                          | **必填** |
 | ------------------ | -------------- | ---------------------------- | --------------------------------- | :------: |
-| outbdNo              | 出库单号     | String(20)                                | 创建成功后立航返回的单号，用于取消出库订单或修改loadplan数据。创建订单不必填写  |    O     |
+| outbdNo              | 出库单号     | String(20)                                | 创建成功后立航返回的单号；取消出库订单或修改 Loadplan 时使用  |    O     |
 | action              |   操作类型   | String(1)                                | `C:创建`/`D:撤回`   |    O     |
 | mode              | 出库模式     | String(10)                                | `清关：clearance`  |    Y     |
 | consigneeCode      | 收货方代码     | String(30)                                |          |    Y     |
-| payerCode          | 付款方代码         | String(30)                                |   结算公司代码，不填写默认`consigneeCode`绑定的付款方代码    |    N     |
+| payerCode          | 付款方代码         | String(30)                                |   结算公司代码；不填时取`consigneeCode`绑定的付款方代码    |    N     |
 | expectedDate       | 预计出库日期         | Date                                |   `yyyy-MM-dd`   |    Y    |
 | returnPort         | 还柜口岸         | String(6)                                |   `mode=clearance` 必填。[可选项](./basic-data#returnPort)   |    O   |
-| contactPerson         | 联系人         | String(100)                                |   可以填联系人名称或者联系人邮箱电话   |    N  |
-| jobNo         | Job No         | String(32)                                |   客户自己的单号   |    N   |
+| contactPerson         | 联系人         | String(100)                                |   联系人名称，或联系人邮箱、电话   |    N  |
+| jobNo         | Job No         | String(32)                                |   客户侧单号   |    N   |
 | loadingRemark         | 装柜备注        | String(255)                                |      |    N   |
 | vehicleSize         | 车辆尺寸        | String(4)                                |   [可选项](./basic-data#vehSize)   |    Y   |
 | items         | 出库明细        | [List(1...n)](#items)                                |    |    Y   |
@@ -139,11 +139,11 @@ category: 业务接口
 
 | **字段名称**       | **字段描述**   | **数据类型**                              | **详细说明**                          | **必填** |
 | ------------------ | -------------- | ---------------------------- | --------------------------------- | :------: |
-| transportCompany         |    运输公司代码     | String(10)                 | 为空表示客户自己派运输车辆。[可选项](./basic-data#transport)    |    N   |
-| transportWeigh         |    运输是否过磅     |        Boolean          |  `true: 需要称重过磅、false: 不需要过磅`    |    Y  |
+| transportCompany         |    运输公司代码     | String(10)                 | 为空表示客户自行安排运输车辆。[可选项](./basic-data#transport)    |    N   |
+| transportWeigh         |    运输是否过磅     |        Boolean          |  `true`：需要称重过磅；`false`：不需要过磅    |    Y  |
 | destinationCountry | 目的国        | String(3)         | [国家代码表](./basic-data/country)   |    Y     |
 | receiverName | 收货人名称        | String(50)         |   <Badge text="1.0.4" />   |    Y     |
-以下内容[还柜口岸是海运](./basic-data#returnPort)必填。其他不用填写
+以下内容在[还柜口岸为海运](./basic-data#returnPort)时必填，其他情况无需填写
 
 | **字段名称**       | **字段描述**   | **数据类型**                              | **详细说明**                          | **必填** |
 | ------------------ | -------------- | ---------------------------- | --------------------------------- | :------: |
@@ -171,7 +171,7 @@ category: 业务接口
 ### 出库明细 {#items }
 
 ::: tip
-支持没有交仓的进仓单号预先配柜
+支持未交仓的进仓单号预先配柜
 :::
 
 | **字段名称** | **字段描述** | **数据类型** | **详细说明**   | **必填** |
@@ -182,7 +182,7 @@ category: 业务接口
 
 ### 返回值
 
-Http 状态码为`200`的时候有以下内容返回
+HTTP 状态码为`200`时返回以下内容
 
 | **字段名称**   | **字段描述**             | **数据类型**         | **详细说明**                        | **必填** |
 | -------------- | ------------------------ | -------------------- | ----------------------------------- | :------: |
@@ -224,12 +224,12 @@ Http 状态码为`200`的时候有以下内容返回
 ##### 回执数据
 
 :::tip 提示
-状态`approved/rejected`不会有回执数据
+状态为`approved`或`rejected`时无回执数据
 :::
 
 | **字段名称**       | **字段描述** | **数据类型**          | **详细说明**                                                                   | **必填** |
 | ------------------ | ------------ | --------------------- | ------------------------------------------------------------------------------ | :------: |
-| warehouseLotNumber | 仓库作业单号 | String(20)            | 一个出库订单会对于多个出库作业单号 |    Y     |
+| warehouseLotNumber | 仓库作业单号 | String(20)            | 一个出库订单对应多个出库作业单号 |    Y     |
 | warehouseCode | 作业仓库代码 | String(6)            | [仓库代码表](./basic-data#warehouseCode) |    Y     |
 | cargos             | 收货明细     | [List(1…n)](#cargo)   | 状态是`loaded`的时候必填                                                    |    O     |
 | attachments        | 收货附件     | [List<1..n>](#recAtt) | 状态是`container_seal`的时候必填                                                    |    O     |
@@ -385,7 +385,7 @@ Http 状态码为`200`的时候有以下内容返回
 ##### 状态
 
 ::: warning 提示
-报关放行和码头放行没有现有顺序
+报关放行与码头放行没有先后顺序
 :::
 
 | **代码**       | **描述** |

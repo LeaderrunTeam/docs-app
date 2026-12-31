@@ -28,7 +28,7 @@ category: 业务接口
 
 ## 创建 Booking
 
-创建或修改进仓单数据。相同进仓单号多次请求，立航会默认为修改。进仓单交仓后进仓数据不允许删除，此时立航系统会返回非`200`的状态码
+创建或修改进仓单数据。相同进仓单号多次请求时，立航默认按修改处理。进仓单交仓后不允许删除进仓数据，此时立航系统返回非`200`状态码。
 
 ### 请求参数
 
@@ -82,16 +82,16 @@ category: 业务接口
 | **字段名称**       | **字段描述**   | **数据类型**                              | **详细说明**                                                                                                                      | **必填** |
 | ------------------ | -------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | :------: |
 | soNum              | 装运订单号     | String(32)                                | Booking Number                                                                                                                    |    Y     |
-| goodsName          | 货物简称       | String(100)                               | 装运的货物简要描述                                                                                                                |    N     |
+| goodsName          | 货物简称       | String(100)                               | 货物的简要描述                                                                                                                    |    N     |
 | warehouseCode      | 交仓仓库代码   | String(10)                                | 对应立航仓库代码。[监管仓代码表](./basic-data#warehouseCode)、[保税区仓库代码表](./basic-data#bsWarehouseCode)                    |    Y     |
 | receiverName       | 收货人名称     | String(30)                                | 收货人名称                                                                                                                        |    N     |
 | shipperName       | 发货人名称     | String(30)                                | 发货人名称                                                                                                                        |    N     |
-| contactPerson      | 联系人         | String(30)                                | Booking 对应货代联系人.                                                                                                           |    Y     |
-| contactPersonEmail | 联系人电子邮件 | String(255)                               | 收货有异常或者系统通知会发送到该邮箱，多个邮箱支持使用英文逗号隔开                                                                                                       |    Y     |
-| contactNumber      | 联系电话       | String(30)                                | Booking 对应货代联系人电话.                                                                                                       |    N     |
-| consigneeCode      | 收货方代码     | String(30)                                | 此 CODE 用于识别该 Booking 在立航属于哪个收货方,需双方一同建立对应关系.                                                           |    Y     |
-| payerCode          | 分公司         | String(30)                                | 此 CODE 用于识别 BOOKING 属于哪个分公司                                                                                           |    N     |
-| satWhseCode        | 卫星仓代码     | String(6)                                 | 用于判断卫星仓业务,以便卫星仓业务的流转运作.以下为立航目前现有的卫星仓已经对应 CODE. [卫星代码表](./basic-data#sateWarehouseCode) |    N     |
+| contactPerson      | 联系人         | String(30)                                | Booking 对应的货代联系人                                                                                                           |    Y     |
+| contactPersonEmail | 联系人电子邮件 | String(255)                               | 收货异常或系统通知发送至该邮箱，多个邮箱用英文逗号分隔                                                                             |    Y     |
+| contactNumber      | 联系电话       | String(30)                                | Booking 对应的货代联系人电话                                                                                                       |    N     |
+| consigneeCode      | 收货方代码     | String(30)                                | 用于识别该 Booking 在立航归属的收货方；需双方提前建立对应关系                                                                      |    Y     |
+| payerCode          | 分公司         | String(30)                                | 用于识别 Booking 归属的分公司                                                                                                      |    N     |
+| satWhseCode        | 卫星仓代码     | String(6)                                 | 用于识别卫星仓业务，见[卫星仓代码表](./basic-data#sateWarehouseCode)                                                              |    N     |
 | totalPackages      | 总件数         | Int                                       | 总包装数                                                                                                                          |    Y     |
 | packageUnit        | 包装单位       | String(30)                                | [包装单位](./basic-data#warehousePackageCode)                                                                                     |    Y     |
 | totalCartons       | 总箱数         | Int                                       | 总箱数                                                                                                                            |    N     |
@@ -99,29 +99,29 @@ category: 业务接口
 | totalVolume        | 总体积         | Float(4,4)                                | 总体积                                                                                                                            |    Y     |
 | destinationCountry | 目的国        | String(3)                                 | [国家代码表](./basic-data/country)                                                                                                               |    Y     |
 | destinationPort    | 目的港         | String(10)                                | [卸货港代码表](./basic-data/unlocation)                                                                                                               |    N     |
-| deliveryStartDate  | 交仓开日日期   | String                                    | 提供 Booking 预计交仓日期。格式：yyyy-MM-dd'T'HH:mm:ss                                                                            |    N     |
-| deliveryCutoffDate | 交仓截止日期   | String                                    | 提供 Booking 交仓截止日期。格式：yyyy-MM-dd'T'HH:mm:ss                                                                            |    N     |
-| mark               | 唛头           | String(200)                               | 提供唛头信息                                                                                                                      |    Y     |
-| remark             | 备注           | String(200)                               | 提供个别备注                                                                                                                      |    N     |
-| paymentTerm             | 结算方式           | String(2)                               | 入仓费用结算方式。不同客户费用不同，需要双方商定该字段含义                                                                                                                      |    N     |
+| deliveryStartDate  | 交仓开日日期   | String                                    | Booking 预计交仓日期，格式：yyyy-MM-dd'T'HH:mm:ss                                                                                |    N     |
+| deliveryCutoffDate | 交仓截止日期   | String                                    | Booking 交仓截止日期，格式：yyyy-MM-dd'T'HH:mm:ss                                                                                |    N     |
+| mark               | 唛头           | String(200)                               | 唛头信息                                                                                                                          |    Y     |
+| remark             | 备注           | String(200)                               | 单笔备注                                                                                                                          |    N     |
+| paymentTerm             | 结算方式           | String(2)                               | 入仓费用结算方式；不同客户费用不同，字段含义需双方商定                                                                                              |    N     |
 | dgClassification   | 危险品编号     | `Set<String>(0...10)`                     |                                                                                                                                   |    N     |
-| batteryFlag         | 是否电池货   | Boolean                                   | `true`为电池货，空或者`false`非电池货。注意：纯电池货仓仓库代码只能填写`PLA`                                                                                              |    N     |
-| sensitive          | 是否敏感货物  <Badge text="1.1.2" /> | Boolean                                   | 如果为`true`必须上传附件，如保函                                                                                                  |    N     |
-| attachments        | 附件列表       | [`List<Attachment>(0...n)`](#attachement) | 如涉及敏感货物，请提供相应附件                                                                                                    |    N     |
-| purchaseOrders        | 采购订单       | [`List<PurchaseOrder>(0...n)`](#purchaseOrder) | 需要多多样化的订单明细请联系客服配置                                                                                                    |    N     |
+| batteryFlag         | 是否电池货   | Boolean                                   | `true` 为电池货，空或`false`为非电池货；纯电池货的仓库代码只能填写`PLA`                                                            |    N     |
+| sensitive          | 是否敏感货物  <Badge text="1.1.2" /> | Boolean                                   | 为`true`时必须上传附件（如保函）                                                                                                  |    N     |
+| attachments        | 附件列表       | [`List<Attachment>(0...n)`](#attachement) | 敏感货物需提供相应附件                                                                                                            |    N     |
+| purchaseOrders        | 采购订单       | [`List<PurchaseOrder>(0...n)`](#purchaseOrder) | 需要更多样化的订单明细时联系客服配置                                                                                                |    N     |
 
 #### 附件列表 {#attachement}
 
 | **字段名称** | **字段描述** | **数据类型** | **详细说明**                   | **必填** |
 | ------------ | ------------ | ------------ | ------------------------------ | :------: |
-| name         | 文件名称     | String(100)  | 只能上传 excel/doc/pdf/png/jpg |    Y     |
-| url          | 附件地址     | String(100)  | 附件网络可以下载的地址         |    Y     |
+| name         | 文件名称     | String(100)  | 仅支持 excel/doc/pdf/png/jpg |    Y     |
+| url          | 附件地址     | String(100)  | 附件的网络下载地址           |    Y     |
 
 
 ### 采购订单 {#purchaseOrder }
 
 :::warning 注意
-不同客户采购订单配置可能不一致，对接前请与客服确认
+不同客户的采购订单配置可能不一致，对接前需与客服确认
 :::
 
 | **字段名称** | **字段描述** | **数据类型** | **详细说明**   | **必填** |
@@ -140,7 +140,7 @@ category: 业务接口
 
 ### 返回值
 
-Http 状态码为`200`的时候有以下内容返回
+HTTP 状态码为`200`时返回以下内容
 
 | **字段名称**   | **字段描述**             | **数据类型**         | **详细说明**                        | **必填** |
 | -------------- | ------------------------ | -------------------- | ----------------------------------- | :------: |
@@ -153,7 +153,7 @@ Http 状态码为`200`的时候有以下内容返回
 | **代码** | **描述**                                           |
 | -------- | -------------------------------------------------- |
 | SUCCESS  | 创建成功                                           |
-| PENDING  | 涉及铭感货物，等待人工审核。审核状态会通过回执推送 |
+| PENDING  | 涉及敏感货物，等待人工审核；审核状态通过回执推送 |
 
 ## 回执
 
@@ -178,7 +178,7 @@ Http 状态码为`200`的时候有以下内容返回
 
 | **字段名称**   | **字段描述**             | **数据类型** | **详细说明**                  | **必填** |
 | -------------- | ------------------------ | ------------ | ----------------------------- | :------: |
-| bookingFormUrl | BookingForm 网络下载地址 | String(100)  | 只有状态是`approve`的时候才有 |    Y     |
+| bookingFormUrl | BookingForm 网络下载地址 | String(100)  | 状态为`approve`时才有值         |    Y     |
 
 ##### 样例
 
@@ -200,7 +200,7 @@ Http 状态码为`200`的时候有以下内容返回
 
 #### 卫星仓收货回执 {#satwhse}
 
-卫星仓[立航在各城市的网点](./basic-data#sateWarehouseCode)收货后会推送相关状态
+卫星仓[立航在各城市的网点](./basic-data#sateWarehouseCode)收货后推送相关状态。
 
 ##### 状态
 
@@ -237,7 +237,7 @@ Http 状态码为`200`的时候有以下内容返回
 
 | **字段名称** | **字段描述** | **数据类型**                                                                                                                     | **详细说明** | **必填** |
 | ------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------- | ------------ | :------: |
-| docType      | 文件类型     | <Tip text="Enum">marks：唛头相片<br/>cargoReceipt：收货相片<br/>shippingOrder：收货核实单<br/>sticker：增值服务打贴标相片<br/>cargoHold：卫星仓收货异常相片</Tip> |      注意：除了核实单，其它照片不一定有          |    Y     |
+| docType      | 文件类型     | <Tip text="Enum">marks：唛头相片<br/>cargoReceipt：收货相片<br/>shippingOrder：收货核实单<br/>sticker：增值服务打贴标相片<br/>cargoHold：卫星仓收货异常相片</Tip> |      除核实单外，其他类型不一定返回          |    Y     |
 | fileUrl      | 文件地址     | String(100)                                                                                                                      | 文件网络地址 |    Y     |
 | fileName     | 文件名称     | String(100)                                                                                                                      |              |    Y     |
 
@@ -302,7 +302,7 @@ Http 状态码为`200`的时候有以下内容返回
 | start_unloading            | 开始卸货                     |
 | unloading_completed        | 卸货完成                     |
 | finalized                  | 作业完成，此时会回传收货数据 |
-| after_updated      <Badge text="1.0.9" />         | 仓库收货数据和工厂提交的报关资料件数或者重量有查差异的情况下，仓库会先做一次复合。如果复合的收货数据有变更会触发此状态 |
+| after_updated      <Badge text="1.0.9" />         | 仓库收货数据与工厂提交的报关资料件数或重量存在差异时，仓库先复核一次；复核后收货数据有变更时触发此状态 |
 
 ##### 回执数据
 
@@ -406,13 +406,13 @@ Http 状态码为`200`的时候有以下内容返回
 
 | **代码**       | **描述**  | **描述** |
 | -------------- | ---- | -------- |
-| InDelegate     | 委托中 | 工厂提交报关资料   |
+| InDelegate     | 委托中 | 工厂已提交报关资料   |
 | PassAudit      | 审单通过 | 报关资料无异常，到货后即可申报 |
 | InDeclaration  | 申报中 | 报关资料已发送海关   |
-| EndDeclaration |  申报完毕| SO入仓报关流程结束（最后一个节点） |
-| Examine        | 海关查验 |   报关资料申报过程中遇到海关查货   |
-| Invalid        | 作废 | SO作废后不可以再提交报关资料     |
-| Modify         | 退回修改 |报关资料审核不通过或者工厂要求退单修改 |
+| EndDeclaration |  申报完毕| SO 入仓报关流程结束（最后一个节点） |
+| Examine        | 海关查验 |   申报过程中遇到海关查验   |
+| Invalid        | 作废 | SO 作废后不能再提交报关资料     |
+| Modify         | 退回修改 |报关资料审核不通过，或工厂要求退单修改 |
 
 ##### 回执数据
 
@@ -435,7 +435,7 @@ Http 状态码为`200`的时候有以下内容返回
 
 | **字段名称** | **字段描述** | **数据类型**                                                                    | **详细说明** | **必填** |
 | ------------ | ------------ | ------------------------------------------------------------------------------- | ------------ | :------: |
-| cause      | 异常原因     | String(200) |      退单原因或者报关资料审核不通过原因        |    Y     |
+| cause      | 异常原因     | String(200) |      退单原因或报关资料审核不通过原因        |    Y     |
 | name      | 异常类型名称     | String(50) |  |    Y     |
 
 
