@@ -26,7 +26,7 @@ category: 报关接口
 
 `POST`：`/v1/inbound/customs`
 
-### 请求参数
+### 请求样例
 
 ::: details 清关入仓请求参数示例
 

@@ -20,7 +20,7 @@ category: 业务接口
 
 通过 EDI 创建 Loadplan。
 
-### 请求参数
+### 请求样例
 
 :::details 点击查看
 
@@ -168,7 +168,7 @@ category: 业务接口
 | docType          | 附件类型     | String(10)  |   <Tip text="Enum">CLP: Container load plan<Br/>SO：船公司SO<Br/>OTH：其他</Tip>      |    Y     |
 
 
-### 出库明细 {#items }
+#### 出库明细 {#items }
 
 ::: tip
 支持未交仓的进仓单号预先配柜

@@ -29,7 +29,7 @@ category: 报关接口
 
 `POST`：`/v1/outbound/customs`
 
-### 请求参数
+### 请求样例
 
 ::: details 请求参数示例
 

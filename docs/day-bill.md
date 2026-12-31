@@ -51,7 +51,7 @@ flowchart LR
 ```
 
 
-### 请求参数
+### 请求样例
 
 :::details 点击查看
 
@@ -178,7 +178,7 @@ flowchart LR
 
 `POST`：`/v1/daily-bills/audit`
 
-### 请求参数
+### 请求样例
 
 :::details 点击查看
 
